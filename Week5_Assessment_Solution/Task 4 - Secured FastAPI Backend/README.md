@@ -1,0 +1,2 @@
+Run from project root: `uvicorn task4_app.main:app --reload --app-dir "Task 4 - Secured FastAPI Backend"`.
+The default local key is `local-dev-key`; set `API_KEYS` in `.env` before deployment. `/health` is public. The three session routes require `x-api-key`. The store is in memory as permitted by the assessment. Tests use FastAPI dependency overrides and a mock LLM dependency. Run `pytest -q --cov=task4_app` inside this folder.

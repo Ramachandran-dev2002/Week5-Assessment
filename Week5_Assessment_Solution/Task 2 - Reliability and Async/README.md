@@ -1,0 +1,3 @@
+Run `pytest -q` for retry behavior. Run `python reliability.py` with OPENAI_API_KEY for ten live questions, sequential and concurrent with a semaphore limit of three. Each failed request is caught independently so successful results are retained. Tenacity logs the attempt and scheduled wait before retrying.
+
+Exponential backoff increases the delay after each transient failure, reducing load on an overloaded service. Jitter adds randomness to the delay so many clients do not retry simultaneously. A 401 indicates invalid credentials and is not retried. This implementation uses exponential backoff; jitter can be added with tenacity's `wait_random` strategy.
